@@ -4,6 +4,11 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { processPDFtoText } from './processPDFtoText.js';
 
+// todo подключить телеграм
+// todo сделать считывание файла из телеграма (пересланного сообщения или отправленного напрямую)
+// todo сделать считывание любого назвнаиия и возвращать соответвтенно с тем же названием
+// todo захостить и сделать так, чтобы скрипт висел автоматически в фоне и сервер работал бы когда включен пк
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const inputPdf = path.resolve(__dirname, 'input.pdf');
@@ -15,7 +20,7 @@ async function main() {
   const formattedText = await processPDFtoText(inputPdf);
 
   // Create TTS instance with prosody options
-  const tts = new EdgeTTS(formattedText, VOICE, {
+  const tts = new EdgeTTS(formattedText.slice(0, 1000), VOICE, {
     rate: '+0%',
     volume: '+0%',
     pitch: '+0Hz',
@@ -45,10 +50,7 @@ main().catch(console.error);
 //   const voicesManager = await VoicesManager.create();
 
 //   const voices = voicesManager.find({ Language: 'ru' });
-//   console.log(
-//     'Russian voices:',
-//     voices.map((v) => v)
-//   );
+//   console.log(voices.map((v) => v));
 // }
 
 // mainGetVoice().catch(console.error);

@@ -20,7 +20,7 @@ async function main() {
   const formattedText = await processPDFtoText(inputPdf);
 
   // Create TTS instance with prosody options
-  const tts = new EdgeTTS(formattedText.slice(0, 1000), VOICE, {
+  const tts = new EdgeTTS(formattedText, VOICE, {
     rate: '+0%',
     volume: '+0%',
     pitch: '+0Hz',

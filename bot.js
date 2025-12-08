@@ -10,7 +10,7 @@ import { fileURLToPath } from 'url';
 
 dotenv.config();
 
-const bot = new Telegraf('8217626042:AAEKcH6Ih195PnJlW3SLr_BkMvn3cD30Ca8');
+const bot = new Telegraf(process.env.BOT_TOKEN);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
